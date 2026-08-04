@@ -1,10 +1,13 @@
 package com.retailer.app.rewards.service;
 
+import com.retailer.app.rewards.dto.CreateCustomerRequest;
+import com.retailer.app.rewards.dto.CustomerResponse;
 import com.retailer.app.rewards.dto.CustomerRewardsResponse;
 import com.retailer.app.rewards.dto.MonthlyRewards;
 import com.retailer.app.rewards.entity.Customer;
 import com.retailer.app.rewards.entity.Transaction;
 import com.retailer.app.rewards.exception.CustomerNotFoundException;
+import com.retailer.app.rewards.exception.DuplicateCustomerException;
 import com.retailer.app.rewards.repository.CustomerRepository;
 import com.retailer.app.rewards.repository.TransactionRepository;
 import java.time.YearMonth;
@@ -22,6 +25,7 @@ public class RewardsService {
     private final CustomerRepository customerRepository;
     private final TransactionRepository transactionRepository;
     private final PointsCalculator pointsCalculator;
+
 
     public RewardsService(CustomerRepository customerRepository,
                           TransactionRepository transactionRepository,
@@ -48,6 +52,16 @@ public class RewardsService {
                 .toList();
     }
 
+    @Transactional
+    public CustomerResponse createCustomer(CreateCustomerRequest request) {
+        String name = request.name().trim();
+        if (customerRepository.existsByName(name)) {
+            throw new DuplicateCustomerException(name);
+        }
+        Customer saved = customerRepository.save(new Customer(name));
+        return new CustomerResponse(saved.getId(), saved.getName());
+    }
+
     public CustomerRewardsResponse calculateRewardsForCustomer(Long customerId) {
         Customer customer = customerRepository.findById(customerId)
                 .orElseThrow(() -> new CustomerNotFoundException(customerId));
@@ -60,6 +74,7 @@ public class RewardsService {
 
     private CustomerRewardsResponse toRewardsResponse(Customer customer,
                                                       List<Transaction> transactions) {
+
         List<MonthlyRewards> monthlyRewards = aggregatePointsByMonth(transactions);
 
         int totalPoints = monthlyRewards.stream()

@@ -1,0 +1,6 @@
+CREATE TABLE products (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    price_cents INTEGER NOT NULL,
+    stock INTEGER NOT NULL DEFAULT 0
+);

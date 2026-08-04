@@ -15,4 +15,7 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
 
     @Query("SELECT t FROM Transaction t JOIN FETCH t.customer ORDER BY t.customer.id, t.date")
     List<Transaction> findAllWithCustomer();
+
+    List<Transaction> findAllByCustomerId(Long customerId);
+
 }
