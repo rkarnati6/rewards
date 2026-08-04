@@ -35,7 +35,7 @@ The `rewards` project is one Maven module — fine for single-app exercises (DI,
 For exercises that need **multiple apps, network communication, or specialized server setup**, use this workspace:
 
 ```
-/Users/rkarnati/karma_yoga/learn/web-api-dev
+/Users/rkarnati/karma_yoga/50_career/web-api-dev
 ```
 
 Use a separate app there when the topic involves:
@@ -48,7 +48,7 @@ Use a separate app there when the topic involves:
 
 Each topic gets its own subdirectory under `web-api-dev/`:
 ```
-/Users/rkarnati/karma_yoga/learn/web-api-dev/
+/Users/rkarnati/karma_yoga/50_career/web-api-dev/
 ├── README.md
 ├── 05-resilience4j/
 │   ├── README.md
